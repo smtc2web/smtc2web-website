@@ -130,6 +130,13 @@ Terms that recur in `posts/*.md` and were not covered above.
 | 直播 | livestream | |
 | 手搓 | hand-craft / build by hand | Slang; render as "crafting … by hand". |
 | Vibe Coding | Vibe Coding | Keep as-is. |
+| 版本更新 | release | Title wording: `v0.7.2 版本更新` → `v0.7.2 released`. |
+| 更新器 | updater | |
+| 安装包 | installer | |
+| 许可证 | license | |
+| 第三方依赖许可证清单 | list of third-party dependency licenses | |
+| 安全策略 | security policy | |
+| 安全补丁 | security patch | |
 
 ## Other languages
 
