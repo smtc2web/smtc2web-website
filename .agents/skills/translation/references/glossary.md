@@ -137,6 +137,10 @@ Terms that recur in `posts/*.md` and were not covered above.
 | 第三方依赖许可证清单 | list of third-party dependency licenses | |
 | 安全策略 | security policy | |
 | 安全补丁 | security patch | |
+| 商店源 | store source | App-store repository source that users can add; lowercase in prose. |
+| 调整 | Adjusted | Changelog section heading for UI/layout tuning (distinct from 变更 → Changed). |
+| 导航栏 | navigation bar | |
+| 下载站 | download site | The smtc2web download site. |
 
 ## Other languages
 
