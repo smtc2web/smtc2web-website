@@ -141,6 +141,17 @@ Terms that recur in `posts/*.md` and were not covered above.
 | 调整 | Adjusted | Changelog section heading for UI/layout tuning (distinct from 变更 → Changed). |
 | 导航栏 | navigation bar | |
 | 下载站 | download site | The smtc2web download site. |
+| 重构 | Refactored | Changelog section heading; "refactor" in prose. |
+| 语言选择器 | language selector | |
+| 字体选择 | font selection | |
+| 标签筛选 | tag filtering | |
+| 图标按钮 | icon button | |
+| 更新弹窗 | update dialog | |
+| 进度条 | progress bar | |
+| 缓动动画 | eased animation | |
+| 回弹动画 | bounce animation | |
+| 显示器工作区 | monitor work area | |
+| 状态残留 | stale state | |
 
 ## Other languages
 
