@@ -1,6 +1,8 @@
 # AGENTS.md - Repository Guide for AI Agents
 
-This is a **VitePress documentation website** for the smtc2web project (a live music display tool). Content is in Chinese.
+This is a **VitePress documentation website** for the smtc2web project (a live music display tool).
+Chinese is the source language; blog posts may have an English sibling (see
+[Bilingual content](#bilingual-content)).
 
 ## Build Commands
 
@@ -16,6 +18,9 @@ pnpm docs:build
 
 # Preview production build
 pnpm docs:preview
+
+# Scaffold a new blog post (interactive; also reads piped stdin)
+pnpm new
 ```
 
 ## Project Structure
@@ -23,20 +28,62 @@ pnpm docs:preview
 ```
 .
 ├── .vitepress/
-│   ├── config.mts          # Site configuration
-│   ├── theme/
-│   │   ├── index.ts        # Custom theme entry
-│   │   └── style.css       # Custom styles
-│   ├── cache/              # Build cache (gitignored)
-│   └── dist/               # Build output (gitignored)
-├── index.md                # Homepage (Chinese)
-├── download.md             # Download page
-├── wiki/                   # Documentation
-│   ├── compile/
-│   ├── *.md
-├── public/                 # Static assets
+│   ├── config.mts          # site config, nav/sidebar, RSS, sitemap
+│   ├── posts.data.mjs      # build-time loader for Chinese posts
+│   ├── posts-en.data.mjs   # build-time loader for English posts
+│   ├── wiki.data.mjs       # build-time loader for wiki pages
+│   ├── theme/              # custom theme (see UI Theme)
+│   ├── cache/              # build cache (gitignored)
+│   └── dist/               # build output (gitignored)
+├── index.md                # homepage (layout: home)
+├── about.md                # about page
+├── privacy.md              # privacy policy
+├── contact.md              # contact page
+├── screenshots.md          # screenshots page
+├── download.md             # download page
+├── posts/                  # blog: foo.md plus optional foo.en.md
+├── wiki/                   # docs (Chinese only)
+├── scripts/                # new.js, wait-for-pages-deploy.mjs, ping-explore.mjs
+├── public/                 # static assets
 └── package.json
 ```
+
+## Bilingual content
+
+- Chinese is the source. English pages are sibling files with an `.en` suffix:
+  `posts/foo.md` → `posts/foo.en.md`, `posts/index.md` → `posts/index.en.md`.
+- The blog language switch only appears when the `.en.md` sibling exists;
+  `CustomLayout.vue` computes it from `posts-en.data.mjs`.
+- Two feeds are generated in `config.mts` `buildEnd()`: `feed.xml` (Chinese posts) and
+  `feed.en.xml` (English posts).
+- Only `posts/` is translated. `wiki/`, the top-level pages, `nav` and `sidebar` stay Chinese.
+- Translation rules live in `.agents/skills/translation/SKILL.md`
+  (`.codebuddy/` is a symlink to `.agents/`).
+
+## Blog posts
+
+- No Markdown `# H1` in `posts/*.md`. The visible `<h1>` is rendered from frontmatter
+  `title` by `CustomLayout.vue`; a body H1 would duplicate it.
+- Frontmatter: `date`, `title`, `author`, `category`, plus optional `tags` and `description`.
+- Bare HTML tags in body text (`<select>`, `<datalist>`) break the build, because Markdown is
+  compiled as a Vue SFC. Write them as inline code: `` `<select>` `` (no spaces inside the
+  backticks).
+- Scaffold new posts with `pnpm new` rather than writing frontmatter by hand.
+
+## Architecture
+
+- `config.mts` — `nav`, `sidebar`, sitemap, `lastUpdated`, local-search translations,
+  `srcExclude` (this file and `scripts/**` are not published), and RSS in `buildEnd()`.
+- `.vitepress/posts.data.mjs`, `posts-en.data.mjs` and `wiki.data.mjs` are build-time content
+  loaders. Post counts, word counts, the home-page ticker and the home page's "latest release"
+  (first post whose title matches `vX.Y.Z`) all derive from them. Never hard-code these numbers.
+- `.vitepress/theme/CustomLayout.vue` wraps the default layout: blog H1 and meta block,
+  breadcrumb, language switch, Bilibili aside card, and Giscus comments. Comments are currently
+  off — `COMMENTS_ENABLED = false`; flip it to re-enable.
+- `.vitepress/theme/EndfieldHome.vue` is the real home page; `index.md` only sets `layout: home`.
+- `.vitepress/theme/index.ts` imports `endfield.css` then `style.css`, and injects Matomo
+  analytics in the browser only.
+- `scripts/new.js` is CommonJS; the other scripts are ESM `.mjs`.
 
 ## Code Style Guidelines
 
@@ -72,10 +119,17 @@ pnpm docs:preview
 - No test suite is configured
 - No linting/formatting tools are set up
 - This is a documentation site only (no application code)
-- Site is deployed to GitHub Pages from `.vitepress/dist`
+- Site is deployed to Cloudflare Pages through its Git integration (output `.vitepress/dist`).
+  `.github/workflows/ping-explore.yml` only waits for that deployment
+  (`scripts/wait-for-pages-deploy.mjs`) and then pings Kite Explore (`scripts/ping-explore.mjs`).
 - Uses pnpm as package manager
 
 ## Common Tasks
+
+Adding a blog post:
+1. Run `pnpm new` and fill in the prompts
+2. Write the body with no Markdown H1
+3. Optionally add `posts/<same-name>.en.md` for the English version
 
 Adding a new wiki page:
 1. Create `.md` file in appropriate `wiki/` subdirectory
@@ -103,9 +157,12 @@ Everything lives in `.vitepress/theme/`:
 ├── style.css           # maps VitePress onto that kit + home, code, tables, footer
 ├── EndfieldHome.vue    # home page: wordmark, icon frame, latest posts
 ├── CustomLayout.vue    # slot layout: page title strip, post meta, language switch, Bilibili card
+├── Giscus.vue          # comment embed (currently disabled in CustomLayout.vue)
 ├── contours/           # faint background contour lines (SVG)
 └── fonts/              # Saira variable font (SIL OFL 1.1) + licence
 ```
+
+`endfield.css` holds the reusable `ef-` parts; `style.css` maps VitePress's own classes onto them.
 
 **Variant card** — change the palette in one place, the `:root` block in `style.css`:
 
@@ -119,7 +176,7 @@ Rules that keep it consistent:
 - Red is for deleting things and nothing else. Radius is always 0; no shadows, glows or decorative gradients.
 - A cut corner means "pressable" (buttons, tags, chips, pagers); body text and pictures stay square.
 - Latin labels are wide and upper case with 0.14em tracking; Chinese keeps normal tracking and bold weight.
-- Numbers, dates and word counts are computed at build time (`posts.data.mjs`, `posts-en.data.mjs`, `wiki.data.mjs`) — never hard-code them.
+- Numbers, dates and word counts come from the build-time loaders (see Architecture) — never hard-code them.
 - All motion is disabled under `prefers-reduced-motion: reduce`.
 
 When adding a page or a part, reuse the `ef-` classes from `endfield.css` instead of
