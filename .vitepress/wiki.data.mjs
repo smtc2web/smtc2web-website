@@ -2,15 +2,19 @@ import fs from "node:fs";
 import path from "node:path";
 import { createContentLoader } from "vitepress";
 
-// Wiki 每页的字数，索引页上就是真实计数
-function countChars(url) {
+// 每页的字数与标题在构建时读一次，索引页上就是真实数据
+function readPage(url) {
   try {
     const file = path.join(process.cwd(), `${url.replace(/^\//, "")}.md`);
     const raw = fs.readFileSync(file, "utf8");
     const body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
-    return body.replace(/\s/g, "").length;
+    const heading = body.match(/^#\s+(.+)$/m)?.[1];
+    return {
+      chars: body.replace(/\s/g, "").length,
+      title: heading ? heading.replace(/[*_`]/g, "").trim() : "",
+    };
   } catch {
-    return 0;
+    return { chars: 0, title: "" };
   }
 }
 
@@ -21,9 +25,6 @@ export default createContentLoader("wiki/**/*.md", {
   transform(rawData) {
     return rawData
       .filter((page) => page.url !== "/wiki/")
-      .map((page) => ({
-        ...page,
-        chars: countChars(page.url),
-      }));
+      .map((page) => ({ ...page, ...readPage(page.url) }));
   },
 });

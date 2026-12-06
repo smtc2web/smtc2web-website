@@ -84,6 +84,11 @@ pnpm new
 - `.vitepress/theme/index.ts` imports `endfield.css` then `style.css`, and injects Matomo
   analytics in the browser only.
 - `scripts/new.js` is CommonJS; the other scripts are ESM `.mjs`.
+- `buildEnd()` also writes `_redirects` for Cloudflare Pages from `wikiRedirects` in
+  `config.mts`. When a wiki page's path changes, add an entry there so the old URL 301s to
+  the new one; each entry also emits the `.html` variant of the source path. The
+  `dev-wiki-redirects` Vite plugin (dev only) serves the same table as real 301s under
+  `pnpm docs:dev`, so the redirects can be checked locally.
 
 ## Code Style Guidelines
 

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { defineConfig } from "vitepress";
+import type { Plugin } from "vite";
 
 const siteUrl = "https://smtc2web.org";
 const feedMeta = {
@@ -13,6 +14,18 @@ const feedMetaEn = {
   description: "A small tool that shows what music is playing while you livestream",
   language: "en-us",
 };
+
+// Wiki 页面调整了地址后，旧地址要 301 到新地址，避免外链断掉。
+// 新增一条时：from 写旧地址，to 写新地址。from 不带 .html 时，
+// 生成规则会顺带补上 .html 版本，让 cleanUrls 地址和直接访问 .html 的地址都生效。
+const wikiRedirects = [
+  { from: "/wiki/compile", to: "/wiki/guide/compile" },
+  { from: "/wiki/change-fonts", to: "/wiki/guide/change-fonts" },
+  { from: "/wiki/smtc-protocol-list", to: "/wiki/guide/smtc-protocol-list" },
+  { from: "/wiki/theme-dev-guide", to: "/wiki/guide/theme-dev-guide" },
+  // 2026-05-03 4277d24「重构编译安装说明」把 windows 一页并进了编译页
+  { from: "/wiki/compile/windows", to: "/wiki/guide/compile" },
+];
 
 let renderMarkdown: ((markdown: string) => string) | undefined;
 
@@ -100,6 +113,55 @@ ${items
   console.log(`✓ RSS generated ${feedFile} (${items.length} posts)`);
 }
 
+// Cloudflare Pages 的 _redirects 里，/wiki/compile 这样的规则只精确匹配那段路径，
+// 所以 cleanUrls 的地址和带 .html 的地址都要各占一行。
+function generateRedirects(outDir: string) {
+  const lines = wikiRedirects.flatMap(({ from, to }) =>
+    from.endsWith(".html")
+      ? [`${from} ${to} 301`]
+      : [`${from} ${to} 301`, `${from}.html ${to} 301`]
+  );
+  fs.writeFileSync(
+    path.join(outDir, "_redirects"),
+    `${lines.join("\n")}\n`,
+    "utf8"
+  );
+  console.log(
+    `✓ redirects generated _redirects (${wikiRedirects.length} paths)`
+  );
+}
+
+// 开发服务器读不到 _redirects（那是 Cloudflare 的东西），旧地址会落到 404 页。
+// 这里按同样的 wikiRedirects 表在 Vite 开发服务器里自己发 301；
+// 生产环境不生效，交给部署时的 _redirects。
+function devRedirects(): Plugin {
+  return {
+    name: "dev-wiki-redirects",
+    apply: "serve",
+    configureServer(server) {
+      server.middlewares.use(async (req, res, next) => {
+        const [pathname, search = ""] = (req.url ?? "").split("?");
+        const redirect = wikiRedirects.find(
+          ({ from }) => pathname === from || pathname === `${from}.html`
+        );
+        if (!redirect) return next();
+        // 用 Vite 的模块加载确认目标页存在，别把访问者送去 404
+        try {
+          const page = await server.transformRequest(
+            `${redirect.to.replace(/^\//, "")}.md`
+          );
+          if (!page?.code.includes("__pageData")) return next();
+        } catch {
+          return next();
+        }
+        res.statusCode = 301;
+        res.setHeader("Location", redirect.to + (search ? `?${search}` : ""));
+        res.end();
+      });
+    },
+  };
+}
+
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   title: "smtc2web",
@@ -143,6 +205,10 @@ export default defineConfig({
       "feed.en.xml",
       (file) => file.endsWith(".en.md") && file !== "index.en.md"
     );
+    generateRedirects(siteConfig.outDir);
+  },
+  vite: {
+    plugins: [devRedirects()],
   },
   markdown: {
     config(md) {
@@ -219,10 +285,10 @@ export default defineConfig({
         {
           text: "Wiki",
           items: [
-            { text: "编译", link: "/wiki/compile.md" },
-            { text: "更改字体", link: "/wiki/change-fonts.md" },
-            { text: "SMTC 协议适配列表", link: "/wiki/smtc-protocol-list.md" },
-            { text: "主题开发指南", link: "/wiki/theme-dev-guide.md" },
+            { text: "编译", link: "/wiki/guide/compile.md" },
+            { text: "更改字体", link: "/wiki/guide/change-fonts.md" },
+            { text: "SMTC 协议适配列表", link: "/wiki/guide/smtc-protocol-list.md" },
+            { text: "主题开发指南", link: "/wiki/guide/theme-dev-guide.md" },
           ],
         },
       ],

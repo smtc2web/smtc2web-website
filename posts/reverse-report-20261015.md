@@ -8,6 +8,6 @@ description: "我使用了 OpenCode 进行了逆向，发现了一些问题。"
 
 各位用户，我使用了 OpenCode 进行了逆向，现已发布在官方 Wiki 上，各位可以点击导航栏的 Wiki -> 官方Wiki 查看最新的逆向报告。
 
-[点击查看](/wiki/reverse-report/20261015.md)
+[点击查看](/wiki/reverse-report/20261015)
 
 

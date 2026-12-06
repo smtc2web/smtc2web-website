@@ -2,6 +2,7 @@
 import type { Theme } from "vitepress";
 import DefaultTheme from "vitepress/theme";
 import CustomLayout from "./CustomLayout.vue";
+import WikiIndex from "./WikiIndex.vue";
 import "./endfield.css";
 import "./style.css";
 
@@ -9,6 +10,7 @@ export default {
   extends: DefaultTheme,
   Layout: CustomLayout,
   enhanceApp({ app, router, siteData }) {
+    app.component("WikiIndex", WikiIndex);
     if (typeof window === "undefined") return;
     const _paq = (window._paq = window._paq || []);
     _paq.push(["enableLinkTracking"]);
