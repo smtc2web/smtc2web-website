@@ -152,6 +152,10 @@ Terms that recur in `posts/*.md` and were not covered above.
 | 回弹动画 | bounce animation | |
 | 显示器工作区 | monitor work area | |
 | 状态残留 | stale state | |
+| 发布说明 | Release notes | Changelog section heading. |
+| 变更统计 | Change stats | Closing line of a changelog post: `Change stats: 5 commits, 15 files, +254 / -8`. |
+| 维护 | Maintenance | Changelog section heading. |
+| 开源许可 | open-source license | |
 
 ## Other languages
 
