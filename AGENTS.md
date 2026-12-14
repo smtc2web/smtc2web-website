@@ -157,9 +157,11 @@ Everything lives in `.vitepress/theme/`:
 
 ```
 .vitepress/theme/
-├── index.ts            # entry: imports endfield.css, then style.css
+├── index.ts            # entry: imports endfield.css, style.css, then reka.css
 ├── endfield.css        # the part kit (buttons, record rows, eyebrows, command bar, ...)
 ├── style.css           # maps VitePress onto that kit + home, code, tables, footer
+├── reka.css            # default Reka UI skin: remaps --ef-* tokens, restores radii/shadows
+├── ThemeSwitcher.vue   # navbar style switch (Reka UI / 终末地), persisted in localStorage
 ├── EndfieldHome.vue    # home page: wordmark, icon frame, latest posts
 ├── CustomLayout.vue    # slot layout: page title strip, post meta, language switch, Bilibili card
 ├── Giscus.vue          # comment embed (currently disabled in CustomLayout.vue)
@@ -167,9 +169,11 @@ Everything lives in `.vitepress/theme/`:
 └── fonts/              # Saira variable font (SIL OFL 1.1) + licence
 ```
 
-`endfield.css` holds the reusable `ef-` parts; `style.css` maps VitePress's own classes onto them.
+`endfield.css` holds the reusable `ef-` parts; `style.css` maps VitePress's own classes onto them. `reka.css` is loaded last and carries the default Reka UI look, copied from the desktop app's `src/styles/variables.css`.
 
-**Variant card** — change the palette in one place, the `:root` block in `style.css`:
+**Two switchable styles.** `<html data-ui-theme>` is either `reka` (default) or `endfield`. A bootstrap script in `config.mts` `head` sets it before paint; `ThemeSwitcher.vue` in `CustomLayout.vue`'s `nav-bar-content-after` / `nav-screen-content-after` slots changes it and stores the choice in `localStorage` under `smtc2web-ui-theme`. Both styles honour VitePress's light/dark switch (`html.dark`). To edit Reka tokens, change the `html[data-ui-theme="reka"]` / `html.dark[data-ui-theme="reka"]` blocks in `reka.css`; to edit Endfield, change the `:root` block in `style.css`.
+
+**Endfield variant card** — change the palette in one place, the `:root` block in `style.css`:
 
 - variant: `standard` (accent yellow `#FFFA00` / paper neutral / cut standard / ground contours / density standard / motion full)
 - main visual: the home cut-corner frame holding the product icon (`public/favicon.png`, the crab with headphones) with a plate that spells out the signal chain (Windows media session → local service `/api/now` → theme page → browser · OBS)

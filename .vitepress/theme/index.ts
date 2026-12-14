@@ -5,6 +5,7 @@ import CustomLayout from "./CustomLayout.vue";
 import WikiIndex from "./WikiIndex.vue";
 import "./endfield.css";
 import "./style.css";
+import "./reka.css";
 
 export default {
   extends: DefaultTheme,

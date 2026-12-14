@@ -1,0 +1,1258 @@
+/* ==========================================================================
+   smtc2web · Reka UI 风格（默认主题）
+   --------------------------------------------------------------------------
+   视觉取自 smtc2web 桌面端 src/styles/variables.css：蓝色强调、浅灰底、
+   白色卡片、6/10/14px 圆角、柔和阴影、系统字体。
+
+   这一层只做两件事：
+   1) 把桌面端的 --ui-* token 映射到本站现有的 --ef-* / --vp-* 变量上，
+      让原有组件（含 endfield.css 的 ef-* 部件）自动换皮；
+   2) 把终末地风格的结构特征（切角、三色条、宽体字、等高线、方角）改回
+      Reka 的圆角、细边框与轻阴影。
+
+   切换器本身在 ThemeSwitcher.vue；两种主题都由 <html data-ui-theme> 决定。
+   ========================================================================== */
+
+/* ---------- 1. 桌面端 token → 本站 ---------- */
+
+html[data-ui-theme="reka"] {
+  --ui-accent: #2563eb;
+  --ui-accent-hover: #1d4ed8;
+  --ui-accent-active: #1e40af;
+  --ui-bg-base: #f7f8fa;
+  --ui-bg-primary: #ffffff;
+  --ui-bg-secondary: #f1f3f6;
+  --ui-bg-tertiary: #e9edf3;
+  --ui-text-primary: #17191d;
+  --ui-text-secondary: #57606a;
+  --ui-text-tertiary: #8b94a1;
+  --ui-border: #e3e6eb;
+  --ui-border-hover: #ccd2db;
+  --ui-radius-sm: 6px;
+  --ui-radius-md: 10px;
+  --ui-radius-lg: 14px;
+  --ui-shadow-sm: 0 1px 2px rgb(16 24 40 / 5%);
+  --ui-shadow-md: 0 4px 12px rgb(16 24 40 / 6%);
+  --ui-shadow-lg: 0 16px 32px rgb(16 24 40 / 12%);
+  --ui-transition-fast: 0.12s ease;
+  --ui-transition-normal: 0.18s ease;
+  --ui-success: #16a34a;
+  --ui-warning: #f59e0b;
+  --ui-error: #dc2626;
+  --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Arial,
+    sans-serif;
+  --ui-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas,
+    monospace;
+
+  /* ef 部件跟着换色。--vp-* 在 style.css 里都引用 --ef-*，会一起变。 */
+  --ef-font-ui: var(--ui-font);
+  --ef-font-text: var(--ui-font);
+  --ef-font-mono: var(--ui-mono);
+  --ef-paper: var(--ui-bg-base);
+  --ef-panel: var(--ui-bg-primary);
+  --ef-ink: var(--ui-text-primary);
+  --ef-ink-2: var(--ui-text-secondary);
+  --ef-rule: var(--ui-border);
+  --ef-chip: var(--ui-bg-secondary);
+  --ef-signal: var(--ui-accent);
+  --ef-on-signal: #ffffff;
+  --ef-trace: var(--ui-accent);
+  --ef-tag-bg: var(--ui-bg-tertiary);
+  --ef-tag-fg: var(--ui-text-primary);
+  --ef-danger: var(--ui-error);
+  --ef-tri-a: var(--ui-accent);
+  --ef-tri-b: var(--ui-accent);
+  --ef-tri-c: var(--ui-accent);
+  --ef-mark: color-mix(in srgb, var(--ui-accent) 20%, transparent);
+  --ef-contour: transparent;
+  --ef-hatch: none;
+  --ef-wide: 100%;
+  --ef-wider: 100%;
+  --ef-t-h1: 2rem;
+  --ef-t-title: 1.5rem;
+  --ef-t-body: 1.0625rem;
+  --ef-t-ui: 0.9375rem;
+  --ef-t-field: 0.8125rem;
+  --ef-ease: ease;
+  --ef-snap: ease;
+  --ef-mech: ease;
+  --ef-cut-k: 0;
+
+  /* 命令栏在 Reka 里是白底，不再是深色条 */
+  --ef-cmdbar: var(--ui-bg-primary);
+  --ef-cmdbar-fg: var(--ui-text-primary);
+  --ef-cmdbar-ink-2: var(--ui-text-secondary);
+  --ef-cmdbar-rule: var(--ui-border);
+  --ef-seal-bg: var(--ui-accent);
+
+  --vp-nav-height: 64px;
+  --vp-c-brand-1: var(--ui-accent);
+  --vp-c-brand-2: var(--ui-accent);
+  --vp-c-brand-3: var(--ui-accent);
+  --vp-c-brand: var(--ui-accent);
+  --vp-c-brand-soft: color-mix(in srgb, var(--ui-accent) 12%, transparent);
+  --vp-c-tip-1: var(--ui-accent);
+  --vp-c-tip-2: var(--ui-accent);
+  --vp-c-tip-3: var(--ui-accent);
+  --vp-c-note-1: var(--ui-text-secondary);
+  --vp-c-note-2: var(--ui-text-secondary);
+  --vp-c-note-3: var(--ui-text-secondary);
+  --vp-c-warning-1: var(--ui-warning);
+  --vp-c-warning-2: var(--ui-warning);
+  --vp-c-warning-3: var(--ui-warning);
+  --vp-shadow-1: var(--ui-shadow-sm);
+  --vp-shadow-2: var(--ui-shadow-md);
+  --vp-shadow-3: var(--ui-shadow-md);
+  --vp-shadow-4: var(--ui-shadow-lg);
+  --vp-shadow-5: var(--ui-shadow-lg);
+
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-bg: var(--ui-accent);
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-hover-bg: var(--ui-accent-hover);
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: #ffffff;
+  --vp-button-brand-active-bg: var(--ui-accent-active);
+  --vp-button-alt-border: 1px solid var(--ui-border);
+  --vp-button-alt-text: var(--ui-text-primary);
+  --vp-button-alt-bg: var(--ui-bg-primary);
+  --vp-button-alt-hover-border: 1px solid var(--ui-border-hover);
+  --vp-button-alt-hover-text: var(--ui-text-primary);
+  --vp-button-alt-hover-bg: var(--ui-bg-secondary);
+
+  --vp-code-block-bg: var(--ui-bg-primary);
+  --vp-code-copy-code-bg: var(--ui-bg-secondary);
+  --vp-code-copy-code-hover-bg: var(--ui-bg-tertiary);
+  --vp-code-tab-bg: var(--ui-bg-secondary);
+  --vp-code-tab-active-bar-color: var(--ui-accent);
+  --vp-local-search-result-selected-bg: color-mix(
+    in srgb,
+    var(--ui-accent) 12%,
+    transparent
+  );
+  --vp-local-search-highlight-bg: color-mix(
+    in srgb,
+    var(--ui-accent) 20%,
+    transparent
+  );
+  --vp-local-search-highlight-text: var(--ui-text-primary);
+
+  /* 切换器在两套主题里共用的局部变量 */
+  --rk-switch-fg: var(--ui-text-secondary);
+  --rk-switch-text: var(--ui-text-primary);
+  --rk-switch-trigger-hover: var(--ui-bg-secondary);
+  --rk-switch-menu-hover: var(--ui-bg-secondary);
+  --rk-switch-panel: var(--ui-bg-primary);
+  --rk-switch-border: var(--ui-border);
+  --rk-switch-accent: var(--ui-accent);
+  --rk-switch-active-bg: color-mix(in srgb, var(--ui-accent) 12%, transparent);
+  --rk-switch-active-fg: var(--ui-accent);
+}
+
+html.dark[data-ui-theme="reka"] {
+  --ui-accent: #6c93f0;
+  --ui-accent-hover: #85a8f5;
+  --ui-accent-active: #5a83e2;
+  --ui-bg-base: #0e1013;
+  --ui-bg-primary: #1a1d22;
+  --ui-bg-secondary: #21252b;
+  --ui-bg-tertiary: #2a2f37;
+  --ui-text-primary: #f2f4f7;
+  --ui-text-secondary: #a2acb8;
+  --ui-text-tertiary: #79828f;
+  --ui-border: #2e343d;
+  --ui-border-hover: #424a56;
+  --ui-shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --ui-shadow-md: 0 4px 12px rgb(0 0 0 / 40%);
+  --ui-shadow-lg: 0 16px 32px rgb(0 0 0 / 55%);
+  --ui-success: #2fcc6e;
+  --ui-warning: #f7b500;
+  --ui-error: #f2635f;
+  --ui-accent-soft: color-mix(in srgb, var(--ui-accent) 16%, transparent);
+}
+
+html[data-ui-theme="endfield"] {
+  --rk-switch-fg: var(--ef-cmdbar-fg);
+  --rk-switch-text: var(--ef-ink);
+  /* 顶栏是深色命令栏，hover 用深灰；菜单面板是白纸，hover 用浅灰 */
+  --rk-switch-trigger-hover: #232323;
+  --rk-switch-menu-hover: var(--ef-chip);
+  --rk-switch-panel: var(--ef-panel);
+  --rk-switch-border: var(--ef-rule);
+  --rk-switch-accent: var(--ef-signal);
+  /* 黄底上必须用黑字，不能用黄字 */
+  --rk-switch-active-bg: var(--ef-signal);
+  --rk-switch-active-fg: var(--ef-on-signal);
+}
+
+/* ---------- 2. 抹掉终末地的结构特征 ---------- */
+
+html[data-ui-theme="reka"] body::before,
+html[data-ui-theme="reka"] #app .VPNavBar::before,
+html[data-ui-theme="reka"] #app .vp-doc h1::after,
+html[data-ui-theme="reka"] #app .post-title::after,
+html[data-ui-theme="reka"] #app .vp-doc h2::before,
+html[data-ui-theme="reka"] #app .vp-doc h3::before,
+html[data-ui-theme="reka"] #app .VPSidebarItem.level-0 > .item > .text::before,
+html[data-ui-theme="reka"] #app .VPSidebarItem.level-0 > .item > .link > .text::before,
+html[data-ui-theme="reka"] .ef-eyebrow.slash::before,
+html[data-ui-theme="reka"] .VPLocalSearchBox .search-bar::before,
+html[data-ui-theme="reka"] .ef-btn::before,
+html[data-ui-theme="reka"] .ef-btn::after,
+html[data-ui-theme="reka"] .ef-home .hero-visual .ef-frame::before,
+html[data-ui-theme="reka"] #app .VPMenu .VPSocialLink:hover,
+html[data-ui-theme="reka"] #app .vp-doc .ef-group-head::before {
+  display: none;
+}
+
+html[data-ui-theme="reka"] body {
+  background-color: var(--ui-bg-base);
+  color: var(--ui-text-primary);
+}
+
+html[data-ui-theme="reka"] :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+/* VitePress 默认圆角被 style.css 统一抹平，这里按桌面端规格恢复 */
+html[data-ui-theme="reka"] #app :is(
+  .VPMenu,
+  .VPMenu .item,
+  .VPSwitch,
+  .VPSwitch .check,
+  .VPSkipLink,
+  .VPButton,
+  .VPBadge,
+  .VPNavScreenAppearance,
+  .VPDocFooter .pager-link,
+  .VPDocFooter .edit-link-button,
+  .DocSearch-Button,
+  .DocSearch-Button-Key,
+  .VPLocalSearchBox .shell,
+  .VPLocalSearchBox .search-bar,
+  .VPLocalSearchBox .result,
+  .VPLocalSearchBox .search-keyboard-shortcuts kbd,
+  .vp-doc div[class*="language-"],
+  .vp-doc div[class*="language-"] > button.copy,
+  .vp-doc .custom-block
+) {
+  border-radius: var(--ui-radius-sm);
+}
+
+/* ---------- 3. 顶栏：桌面端标题栏的白色条 + 蓝色当前页签 ---------- */
+
+html[data-ui-theme="reka"] #app .VPNavBar,
+html[data-ui-theme="reka"] #app .VPNavBar .wrapper,
+html[data-ui-theme="reka"] #app .VPNavBar .content-body {
+  background-color: var(--ui-bg-primary);
+  color: var(--ui-text-primary);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-ui-theme="reka"] #app .VPNavBar .divider,
+html[data-ui-theme="reka"] #app .VPNavBar .divider-line,
+html[data-ui-theme="reka"] #app .VPNavBar.screen-open {
+  border-bottom-color: var(--ui-border);
+  background-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] #app .VPNavBarTitle .title {
+  color: var(--ui-text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-stretch: normal;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[data-ui-theme="reka"] #app .VPNavBarTitle .title:hover {
+  color: var(--ui-accent);
+}
+
+html[data-ui-theme="reka"] #app .VPNavBarTitle .logo {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: transparent;
+  clip-path: none;
+  border-radius: 4px;
+}
+
+html[data-ui-theme="reka"] #app .VPNavBarTitle.has-sidebar .title {
+  border-bottom-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] #app .VPNavBarMenuLink {
+  /* 与 VPFlyout .button 保持同样的上下 padding，Wiki 文字才不会错位 */
+  padding: 0 12px;
+  border-radius: var(--ui-radius-sm);
+  color: var(--ui-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  transition: color var(--ui-transition-fast), background-color var(--ui-transition-fast);
+}
+
+html[data-ui-theme="reka"] #app .VPNavBarMenuLink::after {
+  display: none;
+}
+
+html[data-ui-theme="reka"] #app .VPNavBarMenuLink:hover {
+  background-color: var(--ui-bg-secondary);
+  color: var(--ui-text-primary);
+}
+
+html[data-ui-theme="reka"] #app .VPNavBarMenuLink.active {
+  background-color: var(--ui-accent-soft);
+  color: var(--ui-accent);
+  font-weight: 600;
+}
+
+html[data-ui-theme="reka"] #app .VPFlyout .button,
+html[data-ui-theme="reka"] #app .VPFlyout .text {
+  color: var(--ui-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+html[data-ui-theme="reka"] #app .VPFlyout:hover .text,
+html[data-ui-theme="reka"] #app .VPFlyout.active .text,
+html[data-ui-theme="reka"] #app .VPFlyout.active:hover .text {
+  color: var(--ui-accent);
+}
+
+html[data-ui-theme="reka"] #app .VPMenu {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-bg-primary);
+  box-shadow: var(--ui-shadow-lg);
+  padding: 6px;
+  min-width: 160px;
+}
+
+html[data-ui-theme="reka"] #app .VPMenu .item,
+html[data-ui-theme="reka"] #app .VPMenu .VPMenuLink {
+  color: var(--ui-text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+html[data-ui-theme="reka"] #app .VPMenu .item:hover,
+html[data-ui-theme="reka"] #app .VPMenu .item:focus-visible {
+  background: var(--ui-bg-secondary);
+  color: var(--ui-text-primary);
+}
+
+html[data-ui-theme="reka"] #app .VPNavBarExtra .button,
+html[data-ui-theme="reka"] #app .VPNavBarExtra .icon,
+html[data-ui-theme="reka"] #app .VPSocialLink {
+  color: var(--ui-text-secondary);
+}
+
+html[data-ui-theme="reka"] #app .VPNavBarExtra .button:hover,
+html[data-ui-theme="reka"] #app .VPSocialLink:hover {
+  color: var(--ui-accent);
+}
+
+html[data-ui-theme="reka"] #app .VPSwitch.VPSwitchAppearance {
+  width: 36px;
+  height: 20px;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  background: var(--ui-bg-secondary);
+  color: var(--ui-text-secondary);
+}
+
+html[data-ui-theme="reka"] #app .VPSwitch.VPSwitchAppearance:hover {
+  border-color: var(--ui-border-hover);
+}
+
+html[data-ui-theme="reka"] #app .VPSwitch .check {
+  width: 14px;
+  height: 14px;
+  top: 2px;
+  left: 2px;
+  border-radius: 50%;
+  background: var(--ui-bg-primary);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+html[data-ui-theme="reka"].dark #app .VPSwitch .check {
+  transform: translateX(16px);
+}
+
+html[data-ui-theme="reka"] #app .VPSwitch .icon [class^="vpi-"] {
+  color: var(--ui-text-secondary);
+}
+
+html[data-ui-theme="reka"] #app .DocSearch-Button {
+  height: 34px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-sm);
+  padding: 0 10px;
+  background: var(--ui-bg-base);
+  color: var(--ui-text-tertiary);
+}
+
+html[data-ui-theme="reka"] #app .DocSearch-Button:hover {
+  border-color: var(--ui-border-hover);
+  background: var(--ui-bg-primary);
+}
+
+html[data-ui-theme="reka"] #app .DocSearch-Button .DocSearch-Button-Placeholder {
+  color: var(--ui-text-tertiary);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[data-ui-theme="reka"] #app .DocSearch-Button .DocSearch-Search-Icon {
+  color: var(--ui-text-tertiary);
+}
+
+html[data-ui-theme="reka"] #app .DocSearch-Button:hover .DocSearch-Button-Placeholder,
+html[data-ui-theme="reka"] #app .DocSearch-Button:hover .DocSearch-Search-Icon {
+  color: var(--ui-accent);
+}
+
+html[data-ui-theme="reka"] #app .DocSearch-Button .DocSearch-Button-Key {
+  border-color: var(--ui-border);
+  border-radius: 4px;
+  background: var(--ui-bg-primary);
+  color: var(--ui-text-tertiary);
+  box-shadow: none;
+  font-family: var(--ui-font);
+  font-size: 0.625rem;
+}
+
+html[data-ui-theme="reka"] #app .VPNavBarHamburger :is(.top, .middle, .bottom) {
+  background-color: var(--ui-text-primary);
+}
+
+html[data-ui-theme="reka"] #app .VPNavScreen {
+  background: var(--ui-bg-primary);
+  color: var(--ui-text-primary);
+  border-top: 1px solid var(--ui-border);
+}
+
+html[data-ui-theme="reka"] #app .VPNavScreen :is(a, .text, .button, .VPSwitchAppearance) {
+  color: var(--ui-text-primary);
+}
+
+html[data-ui-theme="reka"] #app .VPNavScreenMenuLink,
+html[data-ui-theme="reka"] #app .VPNavScreenMenuGroup .button,
+html[data-ui-theme="reka"] #app .VPNavScreenMenuGroupLink {
+  border-bottom-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] #app .VPNavScreenAppearance {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-bg-secondary);
+}
+
+html[data-ui-theme="reka"] #app .VPNavScreenMenuGroupLink:hover,
+html[data-ui-theme="reka"] #app .VPNavScreenMenuLink:hover {
+  color: var(--ui-accent);
+}
+
+html[data-ui-theme="reka"] #app .VPLocalNav {
+  border-bottom-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] #app .VPLocalNav :is(.menu, .VPOutlineDropdown button) {
+  color: var(--ui-text-secondary);
+  font-weight: 500;
+}
+
+html[data-ui-theme="reka"] #app .VPLocalNav :is(.menu:hover, .VPOutlineDropdown button:hover) {
+  color: var(--ui-accent);
+}
+
+/* ---------- 4. 侧栏 ---------- */
+
+html[data-ui-theme="reka"] #app .VPSidebar {
+  background: var(--ui-bg-primary);
+  border-right-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] #app .VPSidebar .curtain {
+  background-color: var(--ui-bg-primary);
+}
+
+html[data-ui-theme="reka"] #app .VPSidebarItem.level-0 > .item > .text,
+html[data-ui-theme="reka"] #app .VPSidebarItem.level-0 > .item > .link > .text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ui-text-primary);
+}
+
+html[data-ui-theme="reka"] #app :is(.VPSidebarItem.level-1, .VPSidebarItem.level-2, .VPSidebarItem.level-3, .VPSidebarItem.level-4, .VPSidebarItem.level-5) .text {
+  color: var(--ui-text-secondary);
+}
+
+html[data-ui-theme="reka"] #app .VPSidebarItem.level-1 .items,
+html[data-ui-theme="reka"] #app .VPSidebarItem.level-2 .items {
+  border-left-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] #app .VPSidebarItem.level-1.is-active > .item > .link,
+html[data-ui-theme="reka"] #app .VPSidebarItem.level-2.is-active > .item > .link {
+  background: var(--ui-accent-soft);
+  border-radius: var(--ui-radius-sm);
+  padding: 2px 10px;
+}
+
+html[data-ui-theme="reka"] #app .VPSidebarItem.level-1.is-active > .item > .link > .text,
+html[data-ui-theme="reka"] #app .VPSidebarItem.level-2.is-active > .item > .link > .text {
+  color: var(--ui-accent);
+  font-weight: 600;
+}
+
+html[data-ui-theme="reka"] #app .VPSidebarItem :is(.indicator, .caret) {
+  color: var(--ui-accent);
+}
+
+html[data-ui-theme="reka"] #app .VPSidebarItem.is-active > .item > .indicator {
+  background: var(--ui-accent);
+  width: 3px;
+  border-radius: 2px;
+}
+
+html[data-ui-theme="reka"] #app .VPSidebarItem.level-1.is-link > .item > .link:hover .text,
+html[data-ui-theme="reka"] #app .VPSidebarItem.level-2.is-link > .item > .link:hover .text,
+html[data-ui-theme="reka"] #app .VPSidebarItem.level-3.is-link > .item > .link:hover .text {
+  color: var(--ui-accent);
+}
+
+/* ---------- 5. 正文 ---------- */
+
+html[data-ui-theme="reka"] #app .vp-doc h1,
+html[data-ui-theme="reka"] #app .post-title {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--ui-text-primary);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc h2 {
+  margin: 2.5rem 0 1rem;
+  border-top-color: var(--ui-border);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-ui-theme="reka"] #app .vp-doc h3,
+html[data-ui-theme="reka"] #app .vp-doc h4 {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-ui-theme="reka"] #app .vp-doc a:not(.header-anchor),
+html[data-ui-theme="reka"] .ef-prose a,
+html[data-ui-theme="reka"] .ef-comments-note a,
+html[data-ui-theme="reka"] #app .VPFooter a,
+html[data-ui-theme="reka"] .ef-home .section-head .section-link {
+  color: var(--ui-accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ui-accent) 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-skip-ink: auto;
+  transition: color var(--ui-transition-fast);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc a:not(.header-anchor):hover,
+html[data-ui-theme="reka"] .ef-comments-note a:hover {
+  color: var(--ui-accent-hover);
+}
+
+html[data-ui-theme="reka"] .ef-home .section-head .section-link:hover {
+  background: transparent;
+  color: var(--ui-accent-hover);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc blockquote {
+  border-left-color: var(--ui-accent);
+  border-radius: 0 var(--ui-radius-sm) var(--ui-radius-sm) 0;
+  padding: 0.6rem 1.1rem;
+  background: var(--ui-bg-secondary);
+  color: var(--ui-text-secondary);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc ul {
+  list-style: disc;
+}
+
+html[data-ui-theme="reka"] #app .vp-doc ol {
+  list-style: decimal;
+}
+
+html[data-ui-theme="reka"] #app .vp-doc ul > li::before,
+html[data-ui-theme="reka"] #app .vp-doc ol > li::before {
+  content: none;
+}
+
+html[data-ui-theme="reka"] #app .vp-doc hr {
+  border-top-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc thead {
+  border-bottom-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc th {
+  color: var(--ui-text-secondary);
+  font-weight: 600;
+}
+
+html[data-ui-theme="reka"] #app .vp-doc td {
+  border-bottom-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc tbody tr:hover {
+  background: var(--ui-bg-secondary);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc :not(pre) > code {
+  border-color: var(--ui-border);
+  border-radius: 4px;
+  background: var(--ui-bg-secondary);
+  color: var(--ui-text-primary);
+}
+
+/* 代码块 */
+html[data-ui-theme="reka"] #app .vp-doc div[class*="language-"],
+html[data-ui-theme="reka"] #app .vp-block {
+  border-color: var(--ui-border);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-bg-primary);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc div[class*="language-"]::before {
+  background: var(--ui-bg-secondary);
+  border-bottom-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc div[class*="language-"] > span.lang {
+  color: var(--ui-text-tertiary);
+  font-weight: 600;
+}
+
+html[data-ui-theme="reka"] #app .vp-doc div[class*="language-"] > button.copy:hover {
+  border-color: var(--ui-border);
+  background-color: var(--ui-bg-tertiary);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc div[class*="language-"] > button.copy.copied {
+  background-color: var(--ui-bg-tertiary);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc div[class*="language-"] > button.copy.copied::before {
+  border-color: var(--ui-border);
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-bg-tertiary);
+  color: var(--ui-text-primary);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc .line-numbers-wrapper {
+  border-right-color: var(--ui-border);
+  color: var(--ui-text-tertiary);
+}
+
+/* 提示块 */
+html[data-ui-theme="reka"] #app .vp-doc .custom-block {
+  border: 1px solid var(--ui-border);
+  border-left: 3px solid var(--ui-accent);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-bg-primary);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc .custom-block .custom-block-title {
+  color: var(--ui-text-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[data-ui-theme="reka"] #app .vp-doc .custom-block.danger {
+  border-left-color: var(--ui-error);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc .custom-block.danger .custom-block-title,
+html[data-ui-theme="reka"] #app .vp-doc .custom-block.danger a {
+  color: var(--ui-error);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc .custom-block.danger .custom-block-title::before {
+  background: var(--ui-error);
+}
+
+/* ---------- 6. 博客元信息、页脚、目录 ---------- */
+
+html[data-ui-theme="reka"] .post-tags .tag {
+  border-radius: 999px;
+  background: var(--ui-bg-secondary);
+  color: var(--ui-text-secondary);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+html[data-ui-theme="reka"] #app .VPDocFooter .edit-link-button {
+  border-radius: var(--ui-radius-sm);
+  clip-path: none;
+  background: var(--ui-bg-secondary);
+  color: var(--ui-text-primary);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+html[data-ui-theme="reka"] #app .VPDocFooter .edit-link-button:hover {
+  background: var(--ui-accent);
+  color: #ffffff;
+}
+
+html[data-ui-theme="reka"] #app .VPDocFooter .last-updated {
+  font-stretch: normal;
+  letter-spacing: 0;
+  color: var(--ui-text-tertiary);
+}
+
+html[data-ui-theme="reka"] #app .VPDocFooter .prev-next {
+  border-top-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] #app .VPDocFooter .pager-link {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-md);
+  padding: 12px 16px;
+  background: var(--ui-bg-primary);
+  -webkit-mask: none;
+  mask: none;
+  transition: border-color var(--ui-transition-fast), background-color var(--ui-transition-fast);
+}
+
+html[data-ui-theme="reka"] #app .VPDocFooter .pager-link::before {
+  background: var(--ui-accent-soft);
+  transform: none;
+  opacity: 0;
+  transition: opacity var(--ui-transition-fast);
+}
+
+html[data-ui-theme="reka"] #app .VPDocFooter .pager-link:hover::before,
+html[data-ui-theme="reka"] #app .VPDocFooter .pager-link:focus-visible::before {
+  opacity: 1;
+}
+
+html[data-ui-theme="reka"] #app .VPDocFooter .pager-link .desc {
+  color: var(--ui-text-tertiary);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+html[data-ui-theme="reka"] #app .VPDocFooter .pager-link .title {
+  color: var(--ui-text-primary);
+  font-weight: 600;
+}
+
+html[data-ui-theme="reka"] #app .VPDocFooter .pager-link:hover :is(.desc, .title) {
+  color: var(--ui-accent);
+}
+
+html[data-ui-theme="reka"] #app .VPDocAsideOutline .content {
+  border-left-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] #app .VPDocAsideOutline .outline-title {
+  color: var(--ui-text-tertiary);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-ui-theme="reka"] #app .VPDocAsideOutline .outline-marker {
+  background: var(--ui-accent);
+  width: 3px;
+  border-radius: 2px;
+}
+
+html[data-ui-theme="reka"] .outline-link {
+  color: var(--ui-text-secondary);
+}
+
+html[data-ui-theme="reka"] .outline-link:hover,
+html[data-ui-theme="reka"] .outline-link.active {
+  color: var(--ui-accent);
+}
+
+html[data-ui-theme="reka"] .ef-link-card {
+  border-color: var(--ui-border);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-bg-primary);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+html[data-ui-theme="reka"] .ef-link-card h3 {
+  font-weight: 600;
+}
+
+html[data-ui-theme="reka"] .ef-link-card img {
+  border-color: var(--ui-border);
+  border-radius: var(--ui-radius-sm);
+}
+
+html[data-ui-theme="reka"] .ef-comments {
+  border-top-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] .ef-comments-head h2 {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-ui-theme="reka"] #app .VPFooter {
+  border-top-color: var(--ui-border);
+  background: var(--ui-bg-primary);
+}
+
+html[data-ui-theme="reka"] #app .VPFooter :is(.message, .copyright) {
+  font-stretch: normal;
+  letter-spacing: 0;
+  color: var(--ui-text-tertiary);
+}
+
+html[data-ui-theme="reka"] #app .VPFooter a:hover {
+  background: transparent;
+  color: var(--ui-accent-hover);
+}
+
+/* ---------- 7. 搜索面板 ---------- */
+
+html[data-ui-theme="reka"] .VPLocalSearchBox .backdrop {
+  background: rgb(16 24 40 / 35%);
+}
+
+html[data-ui-theme="reka"] .VPLocalSearchBox .shell {
+  border-color: var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-bg-primary);
+  box-shadow: var(--ui-shadow-lg);
+  padding: 14px;
+}
+
+html[data-ui-theme="reka"] .VPLocalSearchBox .search-bar {
+  border-color: var(--ui-border);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-bg-secondary);
+}
+
+html[data-ui-theme="reka"] .VPLocalSearchBox .search-bar:focus-within {
+  border-color: var(--ui-accent);
+  box-shadow: 0 0 0 2px var(--ui-accent-soft);
+}
+
+html[data-ui-theme="reka"] .VPLocalSearchBox .search-input {
+  color: var(--ui-text-primary);
+}
+
+html[data-ui-theme="reka"] .VPLocalSearchBox .search-keyboard-shortcuts {
+  color: var(--ui-text-tertiary);
+  text-transform: none;
+}
+
+html[data-ui-theme="reka"] .VPLocalSearchBox .search-keyboard-shortcuts kbd {
+  border-color: var(--ui-border);
+  background: var(--ui-bg-primary);
+  color: var(--ui-text-secondary);
+}
+
+html[data-ui-theme="reka"] .VPLocalSearchBox .result {
+  border-color: var(--ui-border);
+  background: var(--ui-bg-primary);
+}
+
+html[data-ui-theme="reka"] .VPLocalSearchBox .result.selected {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent-soft);
+}
+
+html[data-ui-theme="reka"] .VPLocalSearchBox .result.selected .title,
+html[data-ui-theme="reka"] .VPLocalSearchBox .result.selected .title-icon {
+  color: var(--ui-accent) !important;
+}
+
+html[data-ui-theme="reka"] .VPLocalSearchBox .result.selected .excerpt {
+  color: var(--ui-text-secondary);
+}
+
+html[data-ui-theme="reka"] .VPLocalSearchBox .titles mark,
+html[data-ui-theme="reka"] .VPLocalSearchBox .excerpt mark {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ui-accent) 22%, transparent);
+  color: var(--ui-text-primary);
+}
+
+html[data-ui-theme="reka"] .VPLocalSearchBox .no-results {
+  color: var(--ui-text-secondary);
+}
+
+/* ---------- 8. ef-* 部件（列表页、首页、标记行） ---------- */
+
+html[data-ui-theme="reka"] .ef-eyebrow {
+  font-size: 0.75rem;
+  font-stretch: normal;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--ui-text-tertiary);
+}
+
+html[data-ui-theme="reka"] .ef-field {
+  font-size: 0.8125rem;
+  font-stretch: normal;
+  letter-spacing: 0;
+  color: var(--ui-text-tertiary);
+}
+
+html[data-ui-theme="reka"] .ef-pair > :last-child {
+  font-weight: 600;
+}
+
+html[data-ui-theme="reka"] .ef-marker {
+  background: linear-gradient(
+    transparent 55%,
+    color-mix(in srgb, var(--ui-accent) 25%, transparent) 55%
+  );
+  color: var(--ui-text-primary);
+  font-weight: 600;
+}
+
+html[data-ui-theme="reka"] .ef-notice {
+  border-color: var(--ui-border);
+  border-radius: var(--ui-radius-md);
+  background: var(--ui-bg-primary);
+  box-shadow: var(--ui-shadow-sm);
+}
+
+html[data-ui-theme="reka"] .ef-notice::before {
+  border-radius: 999px;
+  background: var(--ui-accent);
+  color: #ffffff;
+}
+
+html[data-ui-theme="reka"] .ef-state {
+  border-color: var(--ui-border);
+  border-radius: 999px;
+  font-stretch: normal;
+  color: var(--ui-text-secondary);
+}
+
+html[data-ui-theme="reka"] .ef-state.is-draft,
+html[data-ui-theme="reka"] .ef-state.is-hidden {
+  color: var(--ui-text-tertiary);
+}
+
+html[data-ui-theme="reka"] .ef-state.is-alert {
+  border-color: var(--ui-accent);
+  background: var(--ui-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+html[data-ui-theme="reka"] :is(.ef-tag, .ef-kv, .ef-chip) {
+  background: var(--fill);
+  border-radius: var(--ui-radius-sm);
+  border: 0;
+}
+
+html[data-ui-theme="reka"] .ef-tag {
+  padding: 0.1rem 0.5rem;
+  color: var(--ef-tag-fg);
+}
+
+html[data-ui-theme="reka"] .ef-chip {
+  padding: 0.15rem 0.55rem;
+}
+
+html[data-ui-theme="reka"] a.ef-kv:hover > :first-child,
+html[data-ui-theme="reka"] .ef-chip.is-active .n,
+html[data-ui-theme="reka"] .ef-chip[aria-pressed="true"] .n {
+  color: #ffffff;
+}
+
+html[data-ui-theme="reka"] #app .vp-doc .ef-field {
+  color: var(--ui-text-tertiary);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc a.ef-record,
+html[data-ui-theme="reka"] #app .vp-doc a.ef-record:hover {
+  color: var(--ui-text-primary);
+}
+
+html[data-ui-theme="reka"] #app .vp-doc .ef-record .name {
+  color: var(--ui-text-primary);
+  font-weight: 500;
+}
+
+html[data-ui-theme="reka"] .ef-records {
+  border-top-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] .ef-records > li {
+  border-bottom-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] .ef-record::before,
+html[data-ui-theme="reka"] .ef-rows > li::before {
+  border-radius: 2px;
+}
+
+html[data-ui-theme="reka"] a.ef-record:is(:hover, :focus-visible) {
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-bg-secondary);
+}
+
+html[data-ui-theme="reka"] .ef-ledger {
+  border-top-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] .ef-ledger > li {
+  border-bottom-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] .ef-ledger .warn {
+  border-radius: 4px;
+  background: var(--ui-accent);
+  color: #ffffff;
+}
+
+html[data-ui-theme="reka"] #app .vp-doc .ef-group-head {
+  border-bottom-color: var(--ui-border);
+  font-weight: 600;
+}
+
+html[data-ui-theme="reka"] #app .vp-doc .ef-group-head .ef-pair {
+  gap: 0.1rem;
+}
+
+html[data-ui-theme="reka"] .ef-crumb a {
+  border-bottom-color: var(--ui-border);
+}
+
+/* 按钮：无切角遮罩，圆角 + 蓝色主按钮 */
+html[data-ui-theme="reka"] .ef-btn {
+  -webkit-mask: none;
+  mask: none;
+  border-radius: var(--ui-radius-sm);
+  padding: 0.5rem 1rem;
+  background: var(--ui-bg-secondary);
+  color: var(--ui-text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color var(--ui-transition-fast), color var(--ui-transition-fast);
+}
+
+html[data-ui-theme="reka"] .ef-btn.go {
+  background: var(--ui-accent);
+  color: #ffffff;
+}
+
+html[data-ui-theme="reka"] .ef-btn:hover:not(:disabled) {
+  background: var(--ui-bg-tertiary);
+  color: var(--ui-text-primary);
+}
+
+html[data-ui-theme="reka"] .ef-btn.go:hover:not(:disabled) {
+  background: var(--ui-accent-hover);
+  color: #ffffff;
+}
+
+html[data-ui-theme="reka"] .ef-btn.danger {
+  background: color-mix(in srgb, var(--ui-error) 10%, transparent);
+  color: var(--ui-error);
+}
+
+html[data-ui-theme="reka"] .ef-btn.danger:hover:not(:disabled) {
+  background: var(--ui-error);
+  color: #ffffff;
+}
+
+html[data-ui-theme="reka"] .ef-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* ---------- 9. 首页 ---------- */
+
+html[data-ui-theme="reka"] .ef-home .ef-wordmark {
+  font-stretch: normal;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+html[data-ui-theme="reka"] .ef-home .ef-wordmark .solid {
+  color: var(--ui-text-primary);
+}
+
+html[data-ui-theme="reka"] .ef-home .ef-wordmark .hollow {
+  color: var(--ui-text-tertiary);
+  -webkit-text-stroke: 0;
+}
+
+html[data-ui-theme="reka"] .ef-home .hero-note {
+  color: var(--ui-text-secondary);
+}
+
+html[data-ui-theme="reka"] .ef-home .hero-visual .ef-frame {
+  margin: 0;
+  min-height: 0;
+}
+
+html[data-ui-theme="reka"] .ef-home .hero-visual .ef-frame .window {
+  clip-path: none;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius-lg);
+  background: var(--ui-bg-primary);
+  box-shadow: var(--ui-shadow-md);
+}
+
+html[data-ui-theme="reka"] .ef-home .hero-visual .ef-frame .window > img {
+  border-radius: var(--ui-radius-lg);
+}
+
+html[data-ui-theme="reka"] .ef-home .hero-visual .ef-plate {
+  background: var(--ui-accent);
+  border-radius: var(--ui-radius-sm);
+  padding: 0.5rem 0.9rem;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+html[data-ui-theme="reka"] .ef-home .ef-ticker {
+  background: var(--ui-bg-primary);
+  color: var(--ui-text-primary);
+  border-top: 1px solid var(--ui-border);
+  border-bottom: 1px solid var(--ui-border);
+}
+
+html[data-ui-theme="reka"] .ef-home .ef-ticker a {
+  color: var(--ui-text-primary);
+}
+
+html[data-ui-theme="reka"] .ef-home .ef-ticker b {
+  border-radius: 4px;
+  background: var(--ui-accent-soft);
+  color: var(--ui-accent);
+}
+
+html[data-ui-theme="reka"] .ef-home .ef-ticker a:hover {
+  background: var(--ui-bg-secondary);
+  color: var(--ui-text-primary);
+}
+
+html[data-ui-theme="reka"] .ef-home .section-head h2 {
+  font-weight: 600;
+}
+
+html[data-ui-theme="reka"] .ef-home .caps {
+  border-top-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] .ef-home .caps > li {
+  border-bottom-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] .ef-home .caps .cap-no {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ui-text-tertiary);
+}
+
+html[data-ui-theme="reka"] .ef-home .caps h3 {
+  font-weight: 600;
+}
+
+html[data-ui-theme="reka"] .ef-home .caps p {
+  color: var(--ui-text-secondary);
+}
+
+html[data-ui-theme="reka"] .ef-home .records-wrap .ef-records {
+  border-top-color: var(--ui-border);
+}
+
+html[data-ui-theme="reka"] .ef-home .download-band h2 {
+  font-weight: 600;
+}
+
+/* ---------- 10. 杂项与动画 ---------- */
+
+html[data-ui-theme="reka"] #app .VPSkipLink {
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-accent);
+  color: #ffffff;
+}
+
+html[data-ui-theme="reka"] #app .VPBadge,
+html[data-ui-theme="reka"] #app .VPBadge.tip,
+html[data-ui-theme="reka"] #app .VPBadge.warning,
+html[data-ui-theme="reka"] #app .VPBadge.info {
+  border-radius: 999px;
+  background: var(--ui-bg-secondary);
+  color: var(--ui-text-secondary);
+  letter-spacing: 0;
+}
+
+html[data-ui-theme="reka"] #app .VPBadge.danger {
+  border-radius: 999px;
+  background: var(--ui-error);
+  color: #ffffff;
+}
+
+html[data-ui-theme="reka"] #app .NotFound .code {
+  -webkit-text-stroke-color: var(--ui-accent);
+}
+
+/* 终末地的机械入场动画换成桌面端的轻微淡入 */
+html[data-ui-theme="reka"] .ef-in-drive,
+html[data-ui-theme="reka"] .ef-in-stroke,
+html[data-ui-theme="reka"] .ef-in-come,
+html[data-ui-theme="reka"] .ef-in-power {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-ui-theme="reka"]::view-transition-new(root) {
+    animation: rk-fade 180ms ease both;
+  }
+}
+
+@keyframes rk-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 两套主题共用：中等桌面宽度下导航项很多，收紧间距让风格切换器留在屏内 */
+@media (min-width: 960px) and (max-width: 1180px) {
+  #app .VPNavBar .content-body {
+    column-gap: 2px;
+  }
+
+  #app .DocSearch-Button-Key {
+    display: none;
+  }
+}
