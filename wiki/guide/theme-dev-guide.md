@@ -5,6 +5,23 @@
 
 主题开发难度取决于你使用的是什么前端框架，但是字符串模板极其简单，想快速开发主题可以[点击此处](https://github.com/new?template_name=smtc2web-theme-template)创建项目。
 
+## 创建模板 （新功能）
+
+输入如下命令安装 smtc2web-dev 开发工具：
+
+```bash
+npm i -g @smtc2web/dev
+```
+
+输入如下命令创建模板：
+
+```bash
+# 默认创建 Vue 模板，需要其他脚手架请输入 smtc2web-dev init --help 查看
+smtc2web-dev init <name>
+# 以 React 为例：
+smtc2web-dev init arcane-endfield --template react
+```
+
 ## JavaScript 参考代码
 
 ```
@@ -55,8 +72,6 @@ createApp({
 ```
 
 ## 字符串
-
-
 
 ### info.title
 
