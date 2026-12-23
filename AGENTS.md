@@ -75,8 +75,11 @@ pnpm new
 - `config.mts` — `nav`, `sidebar`, sitemap, `lastUpdated`, local-search translations,
   `srcExclude` (this file and `scripts/**` are not published), and RSS in `buildEnd()`.
 - `.vitepress/posts.data.mjs`, `posts-en.data.mjs` and `wiki.data.mjs` are build-time content
-  loaders. Post counts, word counts, the home-page ticker and the home page's "latest release"
-  (first post whose title matches `vX.Y.Z`) all derive from them. Never hard-code these numbers.
+  loaders. Post counts, word counts and the home-page ticker all derive from them. Never
+  hard-code these numbers.
+- `.vitepress/download.data.mjs` reads the latest release from `download.md` frontmatter
+  (`version`, `date`, `changelog`); the home page's "latest release" comes from it instead of
+  the newest blog post. Bump the frontmatter when releasing a new version.
 - `.vitepress/theme/CustomLayout.vue` wraps the default layout: blog H1 and meta block,
   breadcrumb, language switch, Bilibili aside card, and Giscus comments. Comments are currently
   off — `COMMENTS_ENABLED = false`; flip it to re-enable.
@@ -164,6 +167,7 @@ Everything lives in `.vitepress/theme/`:
 ├── ThemeSwitcher.vue   # navbar style switch (Reka UI / 终末地), persisted in localStorage
 ├── EndfieldHome.vue    # home page: wordmark, icon frame, latest posts
 ├── CustomLayout.vue    # slot layout: page title strip, post meta, language switch, Bilibili card
+├── DownloadGuide.vue   # download page: platform/arch/format selector and download links
 ├── Giscus.vue          # comment embed (currently disabled in CustomLayout.vue)
 ├── contours/           # faint background contour lines (SVG)
 └── fonts/              # Saira variable font (SIL OFL 1.1) + licence
@@ -176,7 +180,7 @@ Everything lives in `.vitepress/theme/`:
 **Endfield variant card** — change the palette in one place, the `:root` block in `style.css`:
 
 - variant: `standard` (accent yellow `#FFFA00` / paper neutral / cut standard / ground contours / density standard / motion full)
-- main visual: the home cut-corner frame holding the product icon (`public/favicon.png`, the crab with headphones) with a plate that spells out the signal chain (Windows media session → local service `/api/now` → theme page → browser · OBS)
+- main visual: the home cut-corner frame holding the product icon (`public/pics/favicon.png`, the crab with headphones) with a plate that spells out the signal chain (Windows media session → local service `/api/now` → theme page → browser · OBS)
 - page types: home is a showcase page; blog, wiki and the other pages are reading pages
 
 Rules that keep it consistent:

@@ -1,10 +1,13 @@
 <script setup>
 import { computed } from "vue";
 import { data as posts } from "../posts.data.mjs";
+import { data as release } from "../download.data.mjs";
 
 const pad = (n) => String(n).padStart(2, "0");
 
 function formatDate(value) {
+  const dateOnly = String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (dateOnly) return `${dateOnly[1]}.${dateOnly[2]}.${dateOnly[3]}`;
   const d = new Date(value);
   if (Number.isNaN(+d)) return "";
   return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
@@ -17,23 +20,6 @@ function titleOf(post) {
 const totalPosts = posts.length;
 const latest = computed(() => posts.slice(0, 5));
 const tickerPosts = computed(() => posts.slice(0, 7));
-
-// 最新版本取自标题里带版本号的那篇更新日志，不手写
-const release = computed(() => {
-  for (const post of posts) {
-    const version = titleOf(post).match(
-      /\bv\d+\.\d+\.\d+(?:-[a-z0-9.]+)?\b/i
-    )?.[0];
-    if (version) {
-      return {
-        version,
-        date: post.frontmatter.date,
-        url: post.url,
-      };
-    }
-  }
-  return null;
-});
 
 const capabilities = [
   {
@@ -81,8 +67,8 @@ const capabilities = [
           浏览器开着就能看，也能直接放进 OBS 的浏览器源。
         </p>
         <ul class="ef-facts ef-field hero-facts">
-          <li v-if="release">版本 {{ release.version }}</li>
-          <li v-if="release">
+          <li v-if="release.version">版本 {{ release.version }}</li>
+          <li v-if="release.version">
             <time :datetime="release.date">{{ formatDate(release.date) }}</time>
           </li>
           <li>MIT 许可</li>
@@ -90,7 +76,7 @@ const capabilities = [
         </ul>
         <p class="ef-actions hero-actions">
           <a class="ef-btn go" href="/download">
-            下载<span v-if="release" class="sub">{{ release.version }}</span>
+            下载<span v-if="release.version" class="sub">{{ release.version }}</span>
           </a>
           <a class="ef-btn" href="/wiki">Wiki</a>
           <a class="ef-btn" href="/posts/">博客</a>
@@ -101,7 +87,7 @@ const capabilities = [
         <figure class="ef-frame">
           <div class="window">
             <img
-              src="/favicon.png"
+              src="/pics/favicon.png"
               alt="smtc2web 程序图标：一只戴着耳机的螃蟹"
               width="512"
               height="512"
@@ -199,14 +185,14 @@ const capabilities = [
             <p class="ef-eyebrow slash">Download</p>
             <h2 id="download-title">下载</h2>
             <ul class="ef-facts ef-field facts">
-              <li v-if="release">最新版本 {{ release.version }}</li>
-              <li v-if="release">{{ formatDate(release.date) }}</li>
+              <li v-if="release.version">最新版本 {{ release.version }}</li>
+              <li v-if="release.version">{{ formatDate(release.date) }}</li>
               <li>Windows x64 · Arm64</li>
               <li>Linux amd64 · aarch64</li>
             </ul>
           </div>
           <p class="ef-actions">
-            <a v-if="release" class="ef-btn go" :href="release.url">
+            <a v-if="release.version" class="ef-btn go" :href="release.changelog">
               更新日志<span class="sub">{{ release.version }}</span>
             </a>
             <a class="ef-btn" href="/download">全部安装包</a>

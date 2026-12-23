@@ -161,6 +161,11 @@ Terms that recur in `posts/*.md` and were not covered above.
 | 吐司弹窗 | Toast popup | In-app toast notification; the same UI element is also rendered as "Toast". |
 | 升级 | Upgraded | Changelog section heading. |
 | 内存回收 | memory reclamation | |
+| SSE 端点 | SSE endpoint | |
+| 端点 | endpoint | |
+| 实时推送 | real-time push | |
+| 已处理的 Pull Request | Pull Requests addressed | Changelog section heading listing PRs fixed in a release. |
+| 轮询 | polling | |
 
 ## Other languages
 

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { defineConfig } from "vitepress";
 import type { Plugin } from "vite";
+import llmstxt from "vitepress-plugin-llms";
 
 const siteUrl = "https://smtc2web.org";
 const feedMeta = {
@@ -175,8 +176,8 @@ export default defineConfig({
       {},
       'try{var t=localStorage.getItem("smtc2web-ui-theme");document.documentElement.dataset.uiTheme=t==="endfield"?"endfield":"reka"}catch(e){document.documentElement.dataset.uiTheme="reka"}',
     ],
-    ["link", { rel: "icon", type: "image/png", href: "/favicon.png" }],
-    ["link", { rel: "apple-touch-icon", href: "/favicon.png" }],
+    ["link", { rel: "icon", type: "image/png", href: "/pics/favicon.png" }],
+    ["link", { rel: "apple-touch-icon", href: "/pics/favicon.png" }],
     [
       "link",
       {
@@ -214,7 +215,7 @@ export default defineConfig({
     generateRedirects(siteConfig.outDir);
   },
   vite: {
-    plugins: [devRedirects()],
+    plugins: [devRedirects(), llmstxt()],
   },
   markdown: {
     config(md) {
@@ -228,7 +229,7 @@ export default defineConfig({
   cleanUrls: true,
   srcExclude: ["AGENTS.md", "scripts/**"],
   themeConfig: {
-    logo: "/favicon.png",
+    logo: "/pics/favicon.png",
     editLink: {
       pattern: "https://github.com/smtc2web/smtc2web-website/edit/master/:path",
       text: "在 GitHub 上编辑此页",

@@ -1,7 +1,7 @@
 # 软件截图
 
-![主题](./public/screenshot1.png)
+![主题](./public/pics/screenshot1.png)
 
-![设置截图](./public/screenshot2.png)
+![设置截图](./public/pics/screenshot2.png)
 
 

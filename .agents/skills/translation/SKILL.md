@@ -30,7 +30,7 @@ translation and adding a whole locale to the site. Read
   (`nav`, `sidebar`). The `/posts/` sidebar is flat; `/wiki/` groups items by topic.
 - **RSS** is generated in `config.mts` `buildEnd()` from `posts/*.md` frontmatter — translated
   posts need their own feed or a locale-aware feed generator.
-- Static assets live in `public/`. Images are referenced as `/name.png`.
+- Static assets live in `public/`. Images live in `public/pics/` and are referenced as `/pics/name.png`.
 - Dates are formatted by a hardcoded `formatDate()` in both `.vitepress/theme/CustomLayout.vue`
   and `posts/index.md` (`2026年9月19日`). These must be localized for non-Chinese locales.
 

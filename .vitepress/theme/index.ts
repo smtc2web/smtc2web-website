@@ -2,6 +2,7 @@
 import type { Theme } from "vitepress";
 import DefaultTheme from "vitepress/theme";
 import CustomLayout from "./CustomLayout.vue";
+import DownloadGuide from "./DownloadGuide.vue";
 import WikiIndex from "./WikiIndex.vue";
 import "./endfield.css";
 import "./style.css";
@@ -12,6 +13,7 @@ export default {
   Layout: CustomLayout,
   enhanceApp({ app, router, siteData }) {
     app.component("WikiIndex", WikiIndex);
+    app.component("DownloadGuide", DownloadGuide);
     if (typeof window === "undefined") return;
     const _paq = (window._paq = window._paq || []);
     _paq.push(["enableLinkTracking"]);

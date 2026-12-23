@@ -558,7 +558,7 @@ html[data-ui-theme="reka"] #app .vp-doc h4 {
   letter-spacing: 0;
 }
 
-html[data-ui-theme="reka"] #app .vp-doc a:not(.header-anchor),
+html[data-ui-theme="reka"] #app .vp-doc a:not(.header-anchor):not(.ef-btn),
 html[data-ui-theme="reka"] .ef-prose a,
 html[data-ui-theme="reka"] .ef-comments-note a,
 html[data-ui-theme="reka"] #app .VPFooter a,
@@ -573,7 +573,7 @@ html[data-ui-theme="reka"] .ef-home .section-head .section-link {
   transition: color var(--ui-transition-fast);
 }
 
-html[data-ui-theme="reka"] #app .vp-doc a:not(.header-anchor):hover,
+html[data-ui-theme="reka"] #app .vp-doc a:not(.header-anchor):not(.ef-btn):hover,
 html[data-ui-theme="reka"] .ef-comments-note a:hover {
   color: var(--ui-accent-hover);
 }

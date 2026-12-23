@@ -174,7 +174,7 @@ watch(() => page.value.relativePath, () => nextTick(markCurrent));
         <p class="ef-eyebrow slash">Bilibili</p>
         <h3>关注作者的 B 站账号</h3>
         <img
-          src="/bilibili-social-account.png"
+          src="/pics/bilibili-social-account.png"
           alt="哔哩哔哩账号二维码"
           width="196"
           height="196"

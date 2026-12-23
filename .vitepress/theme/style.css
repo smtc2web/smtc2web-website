@@ -854,7 +854,7 @@ textarea {
 }
 
 /* 链接：墨字压一条黄下划块；深色里换成细黄线 */
-#app .vp-doc a:not(.header-anchor) {
+#app .vp-doc a:not(.header-anchor):not(.ef-btn) {
   color: var(--ef-ink);
   font-weight: 500;
   text-decoration: underline;
@@ -865,17 +865,17 @@ textarea {
   transition: text-decoration-thickness 0.18s var(--ef-ease);
 }
 
-#app .vp-doc a:not(.header-anchor):hover {
+#app .vp-doc a:not(.header-anchor):not(.ef-btn):hover {
   color: var(--ef-ink);
   text-decoration-thickness: 1em;
 }
 
-html.dark #app .vp-doc a:not(.header-anchor) {
+html.dark #app .vp-doc a:not(.header-anchor):not(.ef-btn) {
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.24em;
 }
 
-html.dark #app .vp-doc a:not(.header-anchor):hover {
+html.dark #app .vp-doc a:not(.header-anchor):not(.ef-btn):hover {
   text-decoration-thickness: 2px;
 }
 

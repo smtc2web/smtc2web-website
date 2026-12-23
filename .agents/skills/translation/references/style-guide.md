@@ -64,7 +64,7 @@ Conventions for translating this site's Markdown. These extend the hard rules in
 - Root-relative links (`/posts/v0.6.5`, `/wiki/change-fonts`) stay as-is for a single-language
   site. When adding a locale, prefix them with the locale path (`/en/posts/…`) or rely on
   VitePress `rewrites`.
-- Image paths (`/bilibili-social-account.png`) are unchanged. Translate `alt` text.
+- Image paths (`/pics/bilibili-social-account.png`) are unchanged. Translate `alt` text.
 
 ## Dates and numbers
 
