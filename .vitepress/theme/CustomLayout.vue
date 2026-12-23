@@ -4,6 +4,7 @@ import { useData } from "vitepress";
 import { computed, nextTick, onMounted, watch } from "vue";
 import EndfieldHome from "./EndfieldHome.vue";
 import Giscus from "./Giscus.vue";
+import ThemeSwitcher from "./ThemeSwitcher.vue";
 import { data as enPosts } from "../posts-en.data.mjs";
 
 const { Layout } = DefaultTheme;
@@ -105,6 +106,14 @@ watch(() => page.value.relativePath, () => nextTick(markCurrent));
 
 <template>
   <Layout>
+    <template #nav-bar-content-after>
+      <ThemeSwitcher />
+    </template>
+
+    <template #nav-screen-content-after>
+      <ThemeSwitcher />
+    </template>
+
     <template #home-hero-before>
       <EndfieldHome v-if="isHome" />
     </template>

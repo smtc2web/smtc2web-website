@@ -169,6 +169,12 @@ export default defineConfig({
   lang: "zh-CN",
   head: [
     ["meta", { name: "theme-color", content: "#161616" }],
+    // 首帧前定好界面风格，避免先闪一下终末地配色再切到 Reka。
+    [
+      "script",
+      {},
+      'try{var t=localStorage.getItem("smtc2web-ui-theme");document.documentElement.dataset.uiTheme=t==="endfield"?"endfield":"reka"}catch(e){document.documentElement.dataset.uiTheme="reka"}',
+    ],
     ["link", { rel: "icon", type: "image/png", href: "/favicon.png" }],
     ["link", { rel: "apple-touch-icon", href: "/favicon.png" }],
     [

@@ -155,7 +155,12 @@ Terms that recur in `posts/*.md` and were not covered above.
 | 发布说明 | Release notes | Changelog section heading. |
 | 变更统计 | Change stats | Closing line of a changelog post: `Change stats: 5 commits, 15 files, +254 / -8`. |
 | 维护 | Maintenance | Changelog section heading. |
-| 开源许可 | open-source license | |
+| 开源许可 | open-source license |
+| 主题发布 | Theme Release | `category` value for theme announcement posts. |
+| 圣诞节快乐 | Merry Christmas | Holiday greeting; keep the standard English phrasing. | |
+| 吐司弹窗 | Toast popup | In-app toast notification; the same UI element is also rendered as "Toast". |
+| 升级 | Upgraded | Changelog section heading. |
+| 内存回收 | memory reclamation | |
 
 ## Other languages
 
