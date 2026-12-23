@@ -289,6 +289,7 @@ export default defineConfig({
             { text: "更改字体", link: "/wiki/guide/change-fonts.md" },
             { text: "SMTC 协议适配列表", link: "/wiki/guide/smtc-protocol-list.md" },
             { text: "主题开发指南", link: "/wiki/guide/theme-dev-guide.md" },
+            { text: "SSE 实时推送", link: "/wiki/guide/sse.md" },
           ],
         },
       ],
