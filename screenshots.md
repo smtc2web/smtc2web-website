@@ -1,7 +1,9 @@
 # 软件截图
 
-![主题](./public/pics/screenshot1.png)
+ ![Themes](./public/pics/屏幕截图_20261225_135218.png)
 
-![设置截图](./public/pics/screenshot2.png)
+![Store](./public/pics/屏幕截图_20261225_135235.png)
 
+![Settings](./public/pics/屏幕截图_20261225_135254.png)
 
+![About](./public/pics/屏幕截图_20261225_135304.png)
