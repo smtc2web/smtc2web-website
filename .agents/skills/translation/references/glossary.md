@@ -166,6 +166,8 @@ Terms that recur in `posts/*.md` and were not covered above.
 | 实时推送 | real-time push | |
 | 已处理的 Pull Request | Pull Requests addressed | Changelog section heading listing PRs fixed in a release. |
 | 轮询 | polling | |
+| 逐帧动画 | frame-by-frame animation | |
+| 代号 | codename | Release title wording: `v1.0.0 代号：Red Shell` → `v1.0.0 codename: Red Shell`. |
 
 ## Other languages
 
