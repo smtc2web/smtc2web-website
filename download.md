@@ -1,7 +1,7 @@
 ---
-version: "0.7.3"
-date: "2026-11-30"
-changelog: /posts/v0.7.3
+version: "1.0.0"
+date: "2026-12-25"
+changelog: /posts/v1.0.0
 ---
 
 # 下载
