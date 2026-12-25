@@ -6,6 +6,8 @@ changelog: /posts/v1.0.0
 
 # 下载
 
+<p class="ef-field">最新版本 {{ $frontmatter.version }} │ {{ $frontmatter.date.replaceAll("-", ".") }} │ Windows · Linux</p>
+
 ## Flatpak 安装 （推荐） 
 
  复制命令到终端，一键就能安装好！
@@ -14,13 +16,7 @@ changelog: /posts/v1.0.0
 flatpak install --user --noninteractive -y https://download.smtc2web.org/flatpak/com.smtc2web.smtc2web.flatpakref
 ```
 
-
-
-<p class="ef-field">最新版本 {{ $frontmatter.version }} │ {{ $frontmatter.date.replaceAll("-", ".") }} │ Windows · Linux</p>
-
 ## 最新版本
-
-
 
 <DownloadGuide />
 
