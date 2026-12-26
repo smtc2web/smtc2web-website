@@ -16,6 +16,8 @@ changelog: /posts/v1.0.0
 flatpak install --user --noninteractive -y https://download.smtc2web.org/flatpak/com.smtc2web.smtc2web.flatpakref
 ```
 
+不熟悉 Flatpak？[点击此处](https://flathub.org/setup)安装并配置 Flatpak！
+
 ## 最新版本
 
 <DownloadGuide />
